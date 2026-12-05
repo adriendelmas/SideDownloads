@@ -21,3 +21,11 @@
   - Every icon that has a Nova drawing (all but `search-textbox.svg`): `.nova { display: none; }` becomes `.proton { display: none; }`, so the Nova drawing is always used (the `-moz-pref()` switch only works in Firefox's own UI).
   - Every icon except `downloads.svg` and `search-textbox.svg` (which has a plain fill): `fill="context-fill"` becomes `fill="black"` and `fill-opacity="context-fill-opacity"` is removed, because the extension draws them as CSS masks. `background.js` colors `downloads.svg` with the theme's icon color at run time.
 - **Credit line:** Icons from Mozilla Firefox, © Mozilla, MPL 2.0.
+
+## SideDownloads icon
+
+- **Files:** `icons/icon.svg`, `icons/icon-48.png`, `icons/icon-96.png`, `store/icon-64.png`, `store/icon-128.png`
+- **Used for:** the extension icon (add-ons manager and addons.mozilla.org listing).
+- **Source:** the arrow and tray are the Nova drawing of Firefox's `browser/themes/shared/downloads/downloads.svg` (commit above), placed on a violet rounded square. The PNG files are renders of `icon.svg`.
+- **License:** Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/).
+- **Credit line:** Downloads arrow from Mozilla Firefox, © Mozilla, MPL 2.0.
