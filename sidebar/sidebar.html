@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Downloads</title>
+  <link rel="stylesheet" href="../vendor/tokens-shared.css">
+  <link rel="stylesheet" href="../vendor/tokens-platform.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <script type="module" src="sidebar.js"></script>
+</head>
+<body>
+  <header>
+    <label class="search-box"><span class="icon icon-search"></span><input id="search" type="search" placeholder="Search downloads" aria-label="Search downloads"></label>
+    <button id="clear" class="icon-button" title="Clear Downloads" aria-label="Clear Downloads"><span class="icon icon-delete"></span></button>
+  </header>
+  <ul id="list" role="listbox" tabindex="0" aria-label="Downloads"></ul>
+  <p id="empty" hidden></p>
+  <footer id="dropzone">Drop a link here to download it</footer>
+
+  <template id="row-template">
+    <li class="row" role="option" draggable="true">
+      <img class="type-icon" width="32" height="32" alt="">
+      <div class="text">
+        <div class="name"></div>
+        <progress max="100" hidden></progress>
+        <div class="details"></div>
+      </div>
+      <button class="icon-button action" tabindex="-1"><span class="icon"></span></button>
+    </li>
+  </template>
+</body>
+</html>

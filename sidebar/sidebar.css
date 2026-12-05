@@ -1,0 +1,255 @@
+/* Styled with Firefox's own design tokens (vendor/), following the native downloads panel
+   (browser/themes/shared/downloads/downloads.inc.css). */
+
+:root {
+  color-scheme: light dark;
+  /* A custom theme (theme API) overrides these from sidebar.js. */
+  --sd-background: var(--sidebar-background-color);
+  --sd-text: var(--sidebar-text-color);
+  --sd-selected: color-mix(in srgb, var(--sd-text) 10%, transparent);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* System UI font on the root, like Firefox's own UI, so the rem-based tokens match it. */
+html {
+  font: message-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--sd-background);
+  color: var(--sd-text);
+}
+
+header {
+  display: flex;
+  gap: var(--space-xsmall);
+  padding: var(--space-small);
+}
+
+/* Matches Firefox's moz-input-search (toolkit/content/widgets/moz-input-search). */
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.search-box .icon {
+  position: absolute;
+  inset-inline-start: var(--space-medium);
+  top: 50%;
+  translate: 0 -50%;
+  width: var(--input-search-icon-size);
+  height: var(--input-search-icon-size);
+  color: var(--icon-color);
+  pointer-events: none;
+}
+
+#search {
+  width: 100%;
+  min-height: var(--input-min-height);
+  box-sizing: border-box;
+  padding-inline: calc(2 * var(--space-medium) + var(--input-search-icon-size)) var(--space-xxsmall);
+  border: var(--input-border);
+  border-radius: var(--input-search-border-radius);
+  background-color: var(--input-background-color);
+  color: var(--input-text-color);
+  font: inherit;
+}
+
+#search:focus-visible {
+  outline: var(--focus-outline);
+}
+
+#search::placeholder {
+  text-overflow: ellipsis;
+  color: var(--text-color-deemphasized);
+}
+
+#list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 var(--space-small);
+  list-style: none;
+}
+
+#list:focus-visible {
+  outline: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: max(48px, calc(16px + 2em));
+  margin-bottom: var(--space-xxsmall);
+  padding: var(--space-small) var(--space-xsmall);
+  border-radius: var(--border-radius-medium);
+  cursor: default;
+}
+
+.row:hover {
+  color: var(--button-text-color-ghost-hover);
+  background-color: var(--button-background-color-ghost-hover);
+}
+
+.row:hover:active {
+  background-color: var(--button-background-color-ghost-active);
+}
+
+.row[aria-selected="true"] {
+  background-color: var(--sd-selected);
+  color: var(--sd-selected-text, inherit);
+}
+
+#list:focus-visible .row[aria-selected="true"] {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-inset);
+}
+
+.type-icon {
+  flex: none;
+  width: var(--size-item-large);
+  height: var(--size-item-large);
+  margin-inline-end: 0.7em;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name,
+.details {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.details {
+  margin-top: var(--space-xsmall);
+  font-size: var(--font-size-small);
+  opacity: var(--opacity-deemphasized-strong);
+}
+
+.row.error .details {
+  color: var(--text-color-error);
+  opacity: inherit;
+}
+
+.row.missing .name {
+  opacity: var(--opacity-deemphasized-strong);
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: var(--space-xsmall);
+  appearance: none;
+  border: none;
+  border-radius: 2px;
+  background: var(--button-background-color);
+  overflow: hidden;
+}
+
+progress::-moz-progress-bar {
+  background: var(--color-accent-primary);
+}
+
+.row.paused progress::-moz-progress-bar {
+  background: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+.icon-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-item-large);
+  height: var(--size-item-large);
+  margin: 0;
+  margin-inline-start: var(--space-xsmall);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-circle);
+  background: var(--button-background-color-ghost);
+  color: inherit;
+}
+
+.icon-button:hover:not(:active) {
+  background-color: var(--button-background-color-hover);
+}
+
+.icon-button:hover:active {
+  background-color: var(--button-background-color-active);
+}
+
+.icon-button:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-inset);
+}
+
+/* Author display rules would otherwise override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+/* Firefox's SVG icons, drawn in the text color through a mask. */
+.icon {
+  width: var(--size-item-small);
+  height: var(--size-item-small);
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-cancel { --icon: url("../icons/close.svg"); }
+.icon-show { --icon: url("../icons/folder.svg"); }
+.icon-retry { --icon: url("../icons/reload.svg"); }
+.icon-delete { --icon: url("../icons/delete.svg"); }
+.icon-search { --icon: url("../icons/search-textbox.svg"); }
+
+#list:empty {
+  flex: 0;
+}
+
+#empty {
+  flex: 1;
+  margin: 0;
+  padding: 1.5em var(--space-small);
+  text-align: center;
+  opacity: var(--opacity-deemphasized-strong);
+}
+
+#dropzone {
+  margin: var(--space-small);
+  padding: var(--space-small);
+  border: 1px dashed color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: var(--border-radius-medium);
+  text-align: center;
+  font-size: var(--font-size-small);
+  opacity: var(--opacity-deemphasized-strong);
+}
+
+body.drop-target #dropzone {
+  border-style: solid;
+  border-color: var(--color-accent-primary);
+  background: color-mix(in srgb, var(--color-accent-primary) 12%, transparent);
+  opacity: 1;
+}
+
+@media (prefers-contrast) {
+  .row[aria-selected="true"] {
+    background-color: SelectedItem;
+    color: SelectedItemText;
+  }
+  .details {
+    opacity: 1;
+  }
+}
