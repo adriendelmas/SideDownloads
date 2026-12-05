@@ -38,3 +38,7 @@ A temporary add-on is removed when Firefox closes. Requires Firefox 142 or later
 ## Credits
 
 The design tokens and icons come from Mozilla Firefox (MPL 2.0). See [CREDITS.md](CREDITS.md).
+
+## License
+
+[Mozilla Public License 2.0](LICENSE).
