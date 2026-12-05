@@ -4,14 +4,6 @@ export function basename(path) {
   return path.split(/[\\/]/).pop();
 }
 
-// Absolute local path (Windows or POSIX) to a file:/// URL.
-export function fileUrl(path) {
-  const parts = path.replace(/\\/g, "/").split("/");
-  const encoded = parts.map((p, i) => (i === 0 && /^[A-Za-z]:$/.test(p) ? p : encodeURIComponent(p)));
-  const joined = encoded.join("/");
-  return "file://" + (joined.startsWith("/") ? "" : "/") + joined;
-}
-
 // Host shown in the status line, like Firefox: no "www.", nothing for data:/blob:.
 export function host(url) {
   try {

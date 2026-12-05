@@ -1,4 +1,4 @@
-import { basename, fileUrl, host, formatBytes, formatTransfer, formatTimeLeft, formatWhen, droppedUrl } from "./format.js";
+import { basename, host, formatBytes, formatTransfer, formatTimeLeft, formatWhen, droppedUrl } from "./format.js";
 
 const list = document.getElementById("list");
 const search = document.getElementById("search");
@@ -308,7 +308,8 @@ browser.menus.onClicked.addListener((info) => {
   if (browser.menus.getTargetElement(info.targetElementId)) run(info.menuItemId, items.get(menuId));
 });
 
-// --- Drag out: the API cannot drag a real file, so a row drags as a file:/// link and its path.
+// --- Drag out: the API cannot drag a real file, so a row drags its path as text.
+// No link type: on Windows, Firefox turns a dragged link into a .url shortcut file.
 
 list.addEventListener("dragstart", (e) => {
   const li = e.target.closest(".row");
@@ -318,10 +319,7 @@ list.addEventListener("dragstart", (e) => {
     return;
   }
   draggingOut = true;
-  const url = fileUrl(d.filename);
-  e.dataTransfer.effectAllowed = "copyLink";
-  e.dataTransfer.setData("text/uri-list", url);
-  e.dataTransfer.setData("text/x-moz-url", `${url}\n${basename(d.filename)}`);
+  e.dataTransfer.effectAllowed = "copy";
   e.dataTransfer.setData("text/plain", d.filename);
   e.dataTransfer.setDragImage(li.querySelector(".type-icon"), 16, 16);
 });

@@ -36,11 +36,11 @@ Features
 - Firefox's native right-click menu: Open, Show in Folder, Copy File Path, Pause, Resume, Cancel, Retry, Go To Download Page, Copy Download Link, Delete, Remove From History, Clear Downloads.
 - Search, and keyboard navigation (arrows, Enter to open, Delete to remove from history).
 - Drop a link on the sidebar to download it.
-- Drag a finished download out of the sidebar as a link to the file and its path.
+- Drag a finished download out of the sidebar to drop its path in a text field, a terminal or a path field.
 - Shortcut to show or hide the sidebar: Alt+Shift+Y.
 
 Limits
-- Extensions cannot drag a real file to the desktop or another app the way Firefox's own panel does. SideDownloads drags a file:/// link and the file path instead.
+- Extensions cannot drag a real file to the desktop or another app the way Firefox's own panel does. SideDownloads drags the file path as text instead.
 - The sidebar cannot open by itself when a download starts.
 
 Permissions

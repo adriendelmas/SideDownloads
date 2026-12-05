@@ -1,16 +1,11 @@
 // Run with: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { basename, fileUrl, host, formatTransfer, formatTimeLeft, formatWhen, droppedUrl } from "../sidebar/format.js";
+import { basename, host, formatTransfer, formatTimeLeft, formatWhen, droppedUrl } from "../sidebar/format.js";
 
 test("basename handles Windows and POSIX paths", () => {
   assert.equal(basename("C:\\Users\\me\\Downloads\\a b.zip"), "a b.zip");
   assert.equal(basename("/home/me/file.txt"), "file.txt");
-});
-
-test("fileUrl encodes each segment and keeps the drive letter", () => {
-  assert.equal(fileUrl("C:\\Users\\me\\a b#1.zip"), "file:///C:/Users/me/a%20b%231.zip");
-  assert.equal(fileUrl("/home/me/é.txt"), "file:///home/me/%C3%A9.txt");
 });
 
 test("host drops www and returns nothing for data URLs", () => {
